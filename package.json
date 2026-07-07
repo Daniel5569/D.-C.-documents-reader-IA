@@ -1,0 +1,20 @@
+{
+  "name": "dc-documents-reader-ia",
+  "version": "1.0.0",
+  "description": "Strumento SaaS per leggere documenti con IA e generare descrizione e riassunto.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "ai",
+    "documents",
+    "summary",
+    "saas"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

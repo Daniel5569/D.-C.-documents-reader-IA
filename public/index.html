@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>D. C. documents reader IA</title>
+    <meta name="description" content="Carica un documento e ricevi descrizione e riassunto generati con IA.">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header>
+      <div class="utility-bar">
+        <div class="utility-inner">
+          <a href="#reader">Document Reader</a>
+          <a href="#security">Privacy file</a>
+          <a href="#formats">Formati</a>
+          <a href="#api">API</a>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="brand" href="/">
+          <span class="brand-mark">DC</span>
+          <span>D. C. documents reader IA</span>
+        </a>
+        <div class="nav-links">
+          <a href="#reader">Carica</a>
+          <a href="#formats">Formati</a>
+          <a href="#security">Sicurezza</a>
+          <button class="ghost-button" type="button">Login</button>
+          <button class="outline-button" type="button">Registrati</button>
+        </div>
+      </nav>
+
+      <div class="trust-row">
+        <span>Eccezionale</span>
+        <span class="stars">★★★★★</span>
+        <span>lettura rapida, online e senza installazione</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="reader">
+        <p class="breadcrumb">Home / Lettore documenti IA</p>
+        <h1>Lettore Documenti IA Online</h1>
+        <p class="hero-copy">Carica un documento e ricevi descrizione e riassunto in pochi secondi.</p>
+
+        <div class="tool-grid">
+          <section class="upload-panel" aria-labelledby="upload-title">
+            <div class="upload-copy">
+              <h2 id="upload-title">Scegli il file</h2>
+              <p>Trascina qui il documento oppure selezionalo dal computer.</p>
+            </div>
+
+            <div class="drop-zone" id="dropZone">
+              <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,application/rtf">
+              <button class="primary-button" id="pickFileButton" type="button">
+                <span class="button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+                </span>
+                Scegli il file
+              </button>
+              <p class="drop-hint" id="fileHint">PDF, DOCX, TXT, MD, RTF · massimo 20 MB</p>
+              <div class="format-row" id="formats">
+                <span>PDF</span>
+                <span>DOCX</span>
+                <span>TXT</span>
+                <span>MD</span>
+                <span>RTF</span>
+              </div>
+            </div>
+
+            <div class="file-box" id="fileBox" hidden>
+              <div>
+                <strong id="fileName"></strong>
+                <span id="fileSize"></span>
+              </div>
+              <button class="text-button" id="removeFileButton" type="button">Rimuovi</button>
+            </div>
+
+            <button class="analyze-button" id="analyzeButton" type="button" disabled>Leggi con IA</button>
+          </section>
+
+          <section class="result-panel" aria-live="polite">
+            <div class="result-head">
+              <div>
+                <h2>Risultato IA</h2>
+                <p id="resultStatus">Il riassunto apparira' qui dopo il caricamento.</p>
+              </div>
+              <span class="status-pill" id="statusPill">In attesa</span>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+              <div class="document-visual" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <p>Descrizione, riassunto breve e punti chiave restano ordinati in questa area.</p>
+            </div>
+
+            <div class="result-content" id="resultContent" hidden>
+              <div class="result-meta" id="resultMeta"></div>
+              <article>
+                <h3>Descrizione</h3>
+                <p id="descriptionText"></p>
+              </article>
+              <article>
+                <h3>Riassunto breve</h3>
+                <p id="summaryText"></p>
+              </article>
+              <article>
+                <h3>Punti chiave</h3>
+                <ul id="keyPoints"></ul>
+              </article>
+              <div class="result-actions">
+                <button class="secondary-button" id="copyButton" type="button">Copia riassunto</button>
+                <button class="secondary-button" id="downloadButton" type="button">Scarica JSON</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="proof-strip">
+        <span>Contratti</span>
+        <span>Report</span>
+        <span>Curriculum</span>
+        <span>Appunti</span>
+        <span>Manuali</span>
+      </section>
+
+      <section class="feature-band" id="security">
+        <div class="feature">
+          <span class="feature-icon">↻</span>
+          <h2>Tre passaggi</h2>
+          <p>Carica il file, avvia la lettura e ottieni subito una scheda chiara del contenuto.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">☆</span>
+          <h2>Super semplice</h2>
+          <p>L'interfaccia resta focalizzata sul documento, senza pannelli inutili o percorsi complicati.</p>
+        </div>
+        <div class="feature" id="api">
+          <span class="feature-icon">⌁</span>
+          <h2>Pienamente online</h2>
+          <p>Funziona dal browser e usa la tua chiave OpenAI configurata sul server.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>D. C. documents reader IA</span>
+      <span>PDF · DOCX · TXT · MD · RTF</span>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
