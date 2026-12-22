@@ -1,10 +1,12 @@
 # D. C. documents reader IA
 
-Piccolo SaaS per caricare un documento e ottenere una descrizione piu un riassunto breve generato con IA.
+Piccola pagina web da usare sul proprio computer: carichi un documento e un modello OpenAI ne scrive una descrizione e un riassunto breve.
+
+Il documento viene inviato a OpenAI. Non ci sono accessi con password, ne archivio, ne test automatici: non va messa online cosi com'e. Il riassunto puo contenere errori e va riletto.
 
 ## Avvio
 
-1. Apri il file `.env`.
+1. Copia `.env.example` in un file nuovo chiamato `.env`.
 2. Sostituisci `Incollare_la-tua-chiave` con la tua API key OpenAI.
 3. Avvia il progetto:
 
